@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مرسال — توصلك وين ما كنت</title>
+  <style>
+    :root {
+      --green-900: #0c3b24;
+      --green-800: #14532d;
+      --green-700: #15803d;
+      --green-600: #16a34a;
+      --green-500: #22c55e;
+      --green-100: #dcfce7;
+      --green-50: #f0fdf4;
+      --bg-page: #e9f5ee;
+      --card-bg: #ffffff;
+      --text-main: #0f2419;
+      --text-muted: #527060;
+      --border: #d1e7db;
+      --eco: #0369a1;
+      --eco-bg: #e0f2fe;
+      --shadow: 0 10px 30px rgba(20, 83, 45, 0.08);
+    }
+
+    * { box-sizing: border-box; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top right, #c8edd7, var(--bg-page) 60%);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 0 80px;
+    }
+
+    .topbar {
+      width: 100%;
+      max-width: 920px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-row { display: flex; align-items: center; gap: 10px; }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-green { background: var(--green-700); color: #fff; }
+    .btn-green:hover { background: var(--green-800); }
+    .btn-soft { background: var(--green-100); color: var(--green-800); }
+    .btn-soft:hover { background: #c5f4d6; }
+    .btn-outline { background: #fff; color: var(--green-800); border: 1px solid var(--border); }
+    .btn-outline.active { background: var(--green-700); color: #fff; border-color: var(--green-700); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
+
+    .app-container {
+      width: 100%;
+      max-width: 920px;
+      background: var(--green-50);
+      min-height: calc(100vh - 64px);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, var(--green-800), var(--green-600));
+      color: #fff;
+      padding: 16px 18px 20px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .location-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .app-body {
+      padding: 16px;
+      flex: 1;
+    }
+
+    .surprise-spotlight {
+      background: #ffffff;
+      border: 2px solid var(--green-700);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 22px rgba(20, 83, 45, 0.08);
+    }
+
+    .surprise-bold-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--green-900);
+      margin: 0;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .cat-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .cat-card:hover { border-color: var(--green-600); transform: translateY(-2px); }
+    .cat-icon { font-size: 22px; display: block; margin-bottom: 4px; }
+    .cat-name { font-size: 12px; font-weight: 700; color: var(--text-main); }
+
+    .section-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 14px 0 8px;
+    }
+
+    .section-title { font-size: 15px; font-weight: 800; color: var(--green-900); margin: 0; }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(20, 83, 45, 0.04);
+    }
+
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .row-gap { display: flex; align-items: center; gap: 10px; }
+    .muted { color: var(--text-muted); font-size: 12px; }
+    .price-tag { font-weight: 800; color: var(--green-700); font-size: 14px; }
+    .note-badge {
+      display: inline-block;
+      margin-top: 4px;
+      background: #fef9c3;
+      color: #854d0e;
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-eco { background: var(--eco-bg); color: var(--eco); }
+    .badge-green { background: var(--green-100); color: var(--green-800); }
+
+    .filter-bar, .price-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 6px 0 10px;
+    }
+
+    .track-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0;
+    }
+
+    .track-step {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 99px;
+      background: #eef5f0;
+      color: var(--text-muted);
+    }
+
+    .track-step.done { background: var(--green-100); color: var(--green-800); }
+    .track-step.current { background: var(--green-700); color: #fff; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 920px;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 4px;
+      box-shadow: 0 -4px 16px rgba(20, 83, 45, 0.06);
+      z-index: 40;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 4px;
+    }
+
+    .nav-btn.active { color: var(--green-700); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 59, 36, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: #fff;
+      border-radius: 20px;
+      padding: 18px;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13px;
+      margin-top: 4px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus { border-color: var(--green-600); }
+
+    .toast {
+      position: fixed;
+      bottom: 74px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--green-900);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 100;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand-row">
+      <span id="topBrandLogo"></span>
+      <div>
+        <div style="font-weight:800; font-size:15px; color:var(--green-900);">تطبيق مرسال</div>
+        <div class="muted">كل مدن ومحافظات السعودية وأحيائها • مطاعم • مقاهي • جرير • بقالة • صندوق المفاجآت</div>
+      </div>
+    </div>
+    <div class="row-gap">
+      <button class="btn btn-soft btn-sm" onclick="openAddPlaceModal('restaurant')">+ إضافة مطعم</button>
+      <button class="btn btn-soft btn-sm" onclick="openAddPlaceModal('cafe')">+ إضافة مقهى</button>
+    </div>
+  </div>
+
+  <div class="app-container">
+    <div class="app-header">
+      <div class="header-top">
+        <div class="row-gap">
+          <span id="headerBrandLogo"></span>
+          <div>
+            <div style="font-weight:800; font-size:18px;">مرسال</div>
+            <div style="font-size:11.5px; opacity:0.9;">توصلك وين ما كنت</div>
+          </div>
+        </div>
+        <div class="row-gap">
+          <button class="btn btn-soft btn-sm" onclick="switchTab('cart')">السلة (<span id="cartCount">0</span>)</button>
+        </div>
+      </div>
+
+      <div class="location-pill" onclick="openLocationModal()">
+        <span>📍 التوصيل إلى: <strong id="currentLocationLabel">الدمام — حي الشاطئ</strong></span>
+        <span>تغيير ▾</span>
+      </div>
+    </div>
+
+    <div id="appBody" class="app-body"></div>
+  </div>
+
+  <div class="bottom-nav">
+    <button class="nav-btn active" id="nav-home" onclick="switchTab('home')">
+      <span>🏠</span><span>الرئيسية</span>
+    </button>
+    <button class="nav-btn" id="nav-offers" onclick="switchTab('offers')">
+      <span>🏷️</span><span>العروض</span>
+    </button>
+    <button class="nav-btn" id="nav-orders" onclick="switchTab('orders')">
+      <span>📦</span><span>طلباتي</span>
+    </button>
+    <button class="nav-btn" id="nav-account" onclick="switchTab('account')">
+      <span>👤</span><span>حسابي</span>
+    </button>
+  </div>
+
+  <!-- نافذة اختيار موقع التوصيل -->
+  <div class="modal-backdrop" id="locationModal">
+    <div class="modal-box">
+      <div class="row-between" style="margin-bottom:10px;">
+        <h3 style="margin:0; color:var(--green-900);">اختر المدينة والحي للتوصيل</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('locationModal')">إغلاق</button>
+      </div>
+
+      <label>ابحث بسرعة عن المدينة أو المحافظة أو الحي</label>
+      <input id="citySearchInput" type="text" placeholder="اكتب: الكلابية، القطيف، الحسا، الدمام، الجبيل، سيهات..." oninput="filterCityDropdown()" />
+
+      <label>المدينة / المحافظة</label>
+      <select id="citySelect" onchange="onCityChange()"></select>
+
+      <label>الحي / البلدة</label>
+      <select id="districtSelect"></select>
+
+      <label>أو اكتب اسم الحي يدوياً (إذا لم يظهر بالقائمة)</label>
+      <input id="customDistrictInput" type="text" placeholder="اكتب اسم حيك أو قريتك مباشرة..." />
+
+      <label>تفاصيل إضافية للموقع (اختياري)</label>
+      <input id="locationDetailsInput" type="text" placeholder="مثال: اسم الشارع، رقم المنزل، أو معلم قريب..." />
+
+      <button class="btn btn-green" style="width:100%; justify-content:center;" onclick="saveLocationSelection()">تأكيد مكان التوصيل</button>
+    </div>
+  </div>
+
+  <!-- نافذة إضافة ملاحظات للوجبة أو المنتج -->
+  <div class="modal-backdrop" id="itemNoteModal">
+    <div class="modal-box">
+      <div class="row-between" style="margin-bottom:10px;">
+        <h3 id="itemNoteTitle" style="margin:0; color:var(--green-900);">إضافة للطلب</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('itemNoteModal')">إغلاق</button>
+      </div>
+      <div id="itemNoteBaseInfo" class="muted" style="margin-bottom:10px;"></div>
+
+      <label style="font-weight:700; color:var(--green-900);">ملاحظاتك على الطلب (اختياري)</label>
+      <textarea id="itemNoteInput" rows="3" placeholder="مثال: بدون بصل، كثر الصوص، بدون ثلج، تغليف هدية..."></textarea>
+
+      <button class="btn btn-green" style="width:100%; justify-content:center;" onclick="confirmItemNoteToCart()">إضافة إلى السلة</button>
+    </div>
+  </div>
+
+  <!-- نافذة إضافة مطعم أو مقهى -->
+  <div class="modal-backdrop" id="addPlaceModal">
+    <div class="modal-box">
+      <div class="row-between" style="margin-bottom:10px;">
+        <h3 id="addPlaceTitle" style="margin:0; color:var(--green-900);">إضافة مكان جديد</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('addPlaceModal')">إغلاق</button>
+      </div>
+      <input type="hidden" id="newPlaceType" value="restaurant" />
+      <label>اسم المطعم / المقهى</label>
+      <input id="newPlaceName" type="text" placeholder="مثال: مطعم الذواقة أو مقهى جديد" />
+
+      <label>مدة التوصيل</label>
+      <input id="newPlaceEta" type="text" value="25-35 دقيقة" />
+
+      <label>رسوم التوصيل (ريال)</label>
+      <input id="newPlaceFee" type="number" value="8" />
+
+      <div id="restaurantFields">
+        <label>وجبة متوسطة (الاسم - السعر)</label>
+        <div class="row-gap">
+          <input id="rExpMealName" type="text" placeholder="وجبة دجاج مع بطاطس" />
+          <input id="rExpMealPrice" type="number" placeholder="28" style="max-width:95px;" />
+        </div>
+        <label>وجبة أرخص (الاسم - السعر)</label>
+        <div class="row-gap">
+          <input id="rEcoMealName" type="text" placeholder="ساندويش كلاسيك" />
+          <input id="rEcoMealPrice" type="number" placeholder="14" style="max-width:95px;" />
+        </div>
+        <label>مشروب (الاسم - السعر)</label>
+        <div class="row-gap">
+          <input id="rExpDrinkName" type="text" placeholder="عصير طازج" />
+          <input id="rExpDrinkPrice" type="number" placeholder="10" style="max-width:95px;" />
+        </div>
+        <label>مشروب أرخص (الاسم - السعر)</label>
+        <div class="row-gap">
+          <input id="rEcoDrinkName" type="text" placeholder="مشروب غازي صغير" />
+          <input id="rEcoDrinkPrice" type="number" placeholder="5" style="max-width:95px;" />
+        </div>
+      </div>
+
+      <div id="cafeFields" style="display:none;">
+        <label>مشروب / قهوة (الاسم - السعر)</label>
+        <div class="row-gap">
+          <input id="cExpName" type="text" placeholder="سبانش لاتيه" />
+          <input id="cExpPrice" type="number" placeholder="18" style="max-width:95px;" />
+        </div>
+        <label>مشروب / قهوة أرخص (الاسم - السعر)</label>
+        <div class="row-gap">
+          <input id="cEcoName" type="text" placeholder="قهوة سوداء" />
+          <input id="cEcoPrice" type="number" placeholder="9" style="max-width:95px;" />
+        </div>
+      </div>
+
+      <button class="btn btn-green" style="width:100%; justify-content:center;" onclick="saveNewPlace()">حفظ وإضافة للتطبيق</button>
+    </div>
+  </div>
+
+  <!-- نافذة خيارات القهوة والمشروبات مع الملاحظات -->
+  <div class="modal-backdrop" id="coffeeModal">
+    <div class="modal-box">
+      <div class="row-between" style="margin-bottom:10px;">
+        <h3 id="coffeeModalTitle" style="margin:0; color:var(--green-900);">تخصيص المشروب</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('coffeeModal')">إغلاق</button>
+      </div>
+      <div id="coffeeBaseInfo" class="muted" style="margin-bottom:10px;"></div>
+
+      <label>هل تريد المشروب مع حلى أم بدون حلى؟</label>
+      <select id="sweetOption" onchange="updateCoffeeTotalPreview()">
+        <option value="none">بدون حلى (+0 ريال)</option>
+        <option value="with_sweet">مع حلى</option>
+      </select>
+
+      <div id="sweetPickerBox" style="display:none;">
+        <label>اختر نوع الحلى</label>
+        <select id="sweetChoice" onchange="updateCoffeeTotalPreview()">
+          <option value="كوكيز|10">كوكيز (+10 ريال)</option>
+          <option value="براوني|12">براوني (+12 ريال)</option>
+          <option value="تشيزكيك|15">تشيزكيك (+15 ريال)</option>
+          <option value="كرواسون|10">كرواسون (+10 ريال)</option>
+        </select>
+      </div>
+
+      <label style="font-weight:700; color:var(--green-900);">ملاحظاتك على الطلب (اختياري)</label>
+      <textarea id="coffeeNoteInput" rows="2" placeholder="مثال: سكر خفيف، بدون ثلج، حليب خالي الدسم..."></textarea>
+
+      <div class="card" style="background:var(--green-50);">
+        <div class="row-between">
+          <span>السعر الإجمالي للطلب:</span>
+          <span class="price-tag" id="coffeeFinalPrice">0 ريال</span>
+        </div>
+      </div>
+
+      <button class="btn btn-green" style="width:100%; justify-content:center;" onclick="confirmCoffeeToCart()">إضافة إلى السلة</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const MIRSAL_SVG = `<svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="12" fill="#15803d"/><path d="M11 16L20 11L29 16V25L20 30L11 25V16Z" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round"/><path d="M11 16L20 21L29 16M20 21V30" stroke="#bbf7d0" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+    const topLogo = document.getElementById("topBrandLogo");
+    const headerLogo = document.getElementById("headerBrandLogo");
+    if (topLogo) topLogo.innerHTML = MIRSAL_SVG;
+    if (headerLogo) headerLogo.innerHTML = MIRSAL_SVG;
+
+    const SAUDI_CITIES = {
+      "الدمام": ["حي الشاطئ", "حي الفيصلية", "حي المزروعية", "حي النزهة", "حي الطبيشي", "حي الروضة", "حي أحد", "حي بدر", "حي المنار", "حي الجامعيين", "حي الزهور", "حي الجلوية", "حي البادية", "حي الريان", "حي الفاخرية", "حي طيبة", "حي ضاحية الملك فهد"],
+      "القطيف": ["حي الشاطئ", "حي الناصرة", "حي المجيدية", "حي الخامسة", "حي الرابعة", "حي التركية", "حي المزروع", "حي البحر", "حي المشاري", "حي الحسين", "حي المنيرة", "حي الرضا", "حي الكوثر", "حي الخزامى", "القديح", "العوامية", "الجش", "الملاحة", "أم الحمام", "الجارودية", "الخويلدية", "التوبي", "حلة محيش"],
+      "سيهات": ["حي النمر الجنوبي", "حي النمر الشمالي", "حي السلام", "حي الخليج", "حي الكوثر", "حي المنتزه", "حي الفردوس", "حي الديرة", "حي الغدير"],
+      "صفوى": ["حي العروبة", "حي الحزم", "حي الصفا", "حي البديع", "حي الرفاع", "حي المريطبة"],
+      "تاروت": ["حي الديرة", "حي الربيعية", "حي سنابس", "حي دارين", "حي الزور", "حي المنيرة", "حي المشاري"],
+      "الأحساء (الهفوف والمبرز)": ["الكلابية", "حي السلمانية", "حي الخالدية", "حي المثلث", "حي الصالحية", "حي الرقيقة", "حي الملك فهد", "حي محاسن", "حي القادسية", "حي الراشدية", "حي اليحيا", "حي النزهة", "حي الشهابية", "حي المزروع", "حي البندرية", "العيون", "العمران", "الجفر", "الطرف", "المنيزلة", "البطالية", "القارة", "التويثير"],
+      "الخبر": ["حي العقربية", "حي العليا", "حي الحزام الذهبي", "حي الحزام الأخضر", "حي الراكة الجنوبية", "حي الراكة الشمالية", "حي الثقبة", "حي الخبر الشمالية", "حي البندرية", "حي الجسر", "حي العزيزية", "حي الكورنيش", "حي اليرموك"],
+      "الظهران": ["حي الدوحة الشمالية", "حي الدوحة الجنوبية", "حي الدانة", "حي القصور", "حي الجامعة", "حي تلال الظهران", "حي السليمانية"],
+      "الجبيل": ["حي الفناتير", "حي الدفي", "حي جلمودة", "حي الحويلات", "حي الأندلس", "حي المرقاب", "حي الصفا", "الجبيل البلد", "حي طيبة"],
+      "رأس تنورة": ["حي الدانة", "حي الفيحاء", "حي الروضة", "حي الأندلس", "حي الصناعية", "رحيمة"],
+      "بقيق": ["حي المطار", "حي الأندلس", "حي الروضة", "حي إشبيليا", "حي النزهة", "عين دار"],
+      "الخفجي": ["حي العزيزية", "حي الخالدية", "حي المحمدية", "حي الفيصلية", "حي الشاطئ", "حي التعاون"],
+      "حفر الباطن": ["حي العزيزية", "حي الخالدية", "حي المحمدية", "حي الربوة", "حي الفيصلية", "حي البلدية", "القيصومة"],
+      "الرياض": ["حي العليا", "حي النرجس", "حي الياسمين", "حي الملقا", "حي الصحافة", "حي الربيع", "حي العقيق", "حي حطين", "حي الروضة", "حي النسيم", "حي الملز", "حي السويدي", "حي الشفا", "حي العزيزية", "حي ظهرة لبن", "حي طويق", "حي الرمال", "حي قرطبة", "حي اليرموك", "حي المونسية"],
+      "جدة": ["حي الروضة", "حي الشاطئ", "حي السلامة", "حي الزهراء", "حي الحمراء", "حي أبحر الشمالية", "حي أبحر الجنوبية", "حي المروة", "حي الصفا", "حي الفيصلية", "حي النسيم", "حي الجامعة", "حي الحمدانية", "حي السامر", "حي البوادي", "حي النعيم", "حي المحمدية"],
+      "مكة المكرمة": ["حي العزيزية", "حي الشوقية", "حي النسيم", "حي العوالي", "حي الرصيفة", "حي الزاهر", "حي النوارية", "حي الشرائع", "حي بطحاء قريش", "حي الكعكية"],
+      "المدينة المنورة": ["حي قباء", "حي العوالي", "حي العزيزية", "حي سلطانة", "حي الدفاع", "حي الهجرة", "حي الخالدية", "حي شوران", "حي الرانوناء", "حي الملك فهد"],
+      "الطائف": ["حي الحوية", "حي شهار", "حي الفيصلية", "حي العزيزية", "حي السداد", "حي الوسام", "حي قروى", "الهدا", "الشفا"],
+      "ينبع": ["ينبع الصناعية", "ينبع البحر", "حي السميري", "حي البثنة", "حي الصبح", "حي العصيلي"],
+      "بريدة": ["حي الريان", "حي النهضة", "حي الإسكان", "حي الصفراء", "حي الفايزية", "حي المنتزه", "حي الأفق", "حي البساتين"],
+      "عنيزة": ["حي الفاخرية", "حي الصالحية", "حي الأشرفية", "حي المنتزه", "حي الفيحاء", "حي الريان"],
+      "أبها": ["حي المنسك", "حي المحالة", "حي الخالدية", "حي البديع", "حي شمسان", "حي الموظفين", "حي النميص", "السودة"],
+      "خميس مشيط": ["حي الرصراص", "حي حسام", "حي الخالدية", "حي الموسى", "حي شباعة", "حي الضيافة", "حي الواحة"],
+      "جازان": ["حي الشاطئ", "حي الروضة", "حي الصفا", "حي السويس", "حي المطار", "حي النسيم"],
+      "نجران": ["حي الفهد", "حي الفيصلية", "حي العريسة", "حي الضباط", "حي المخيم", "حي أبا السعود"],
+      "الباحة": ["حي الظفير", "حي رغدان", "حي الحاوية", "حي الشهبة", "حي الزرقاء"],
+      "تبوك": ["حي المروج", "حي المصيف", "حي الورود", "حي السليمانية", "حي الفيصلية", "حي النهضة", "حي القادسية"],
+      "حائل": ["حي النقرة", "حي الجامعيين", "حي صديان", "حي المحطة", "حي الخزامى", "حي الوسيطاء", "حي المنتزه"],
+      "سكاكا": ["حي اللقائط", "حي قارا", "حي المحمدية", "حي العزيزية", "حي الشلهوب", "حي المطر"],
+      "عرعر": ["حي المساعدية", "حي المحمدية", "حي الجوهرة", "حي الفيصلية", "حي المنصورية"]
+    };
+
+    const ORDER_STAGES = [
+      "تم تأكيد الطلب",
+      "جاري التحضير في المكان",
+      "المندوب استلم الطلب",
+      "جاري التوصيل إلى موقعك",
+      "تم التوصيل"
+    ];
+
+    const SURPRISE_PRESET_PRICES = [40, 45, 50, 55, 70, 80];
+    const SURPRISE_SOURCES = ["جرير", "صيدليات", "هدايا", "مقاهي", "مطعم"];
+
+    const state = {
+      tab: "home",
+      selectedPlaceId: null,
+      selectedCategory: null,
+      priceFilter: "all",
+      cart: [],
+      appliedPromo: null,
+      orders: [
+        {
+          id: "MRS-4081",
+          place: "ماكدونالدز",
+          notes: "بدون مخلل",
+          location: "الدمام — حي الشاطئ",
+          total: 32,
+          stageIndex: 3,
+          etaText: "خلال 12 دقيقة",
+          courierName: "فهد العتيبي",
+          pin: "7392"
+        }
+      ],
+      user: {
+        name: "ضيف مرسال",
+        phone: "0500000000",
+        otpVerified: false,
+        city: "الدمام",
+        district: "حي الشاطئ",
+        locationDetails: "",
+        surpriseSource: "جرير",
+        surpriseCustomSource: "",
+        surprisePrice: 50,
+        surpriseAllergies: "",
+        surpriseLikes: ""
+      },
+      restaurants: [
+        {
+          id: "r1",
+          name: "ماكدونالدز",
+          rating: "4.8",
+          eta: "25-35 دقيقة",
+          fee: 8,
+          meals: [
+            { id: "m1", name: "وجبة بيج ماك", price: 24, tier: "mid" },
+            { id: "m2", name: "تشيزبرجر كلاسيك", price: 11, tier: "cheap" }
+          ],
+          drinks: [
+            { id: "d1", name: "ميلك شيك", price: 13, tier: "mid" },
+            { id: "d2", name: "كوكاكولا", price: 6, tier: "cheap" }
+          ]
+        },
+        {
+          id: "r2",
+          name: "البيك",
+          rating: "4.9",
+          eta: "20-30 دقيقة",
+          fee: 8,
+          meals: [
+            { id: "m3", name: "وجبة دجاج مسحب", price: 18, tier: "mid" },
+            { id: "m4", name: "ساندويش بيك كلاسيك", price: 10, tier: "cheap" }
+          ],
+          drinks: [
+            { id: "d3", name: "عصير برتقال طازج", price: 8, tier: "mid" },
+            { id: "d4", name: "مشروب غازي", price: 4, tier: "cheap" }
+          ]
+        },
+        {
+          id: "r3",
+          name: "كنتاكي KFC",
+          rating: "4.8",
+          eta: "25-35 دقيقة",
+          fee: 8,
+          meals: [
+            { id: "m15", name: "وجبة دينر مايتي زنجر", price: 27, tier: "mid" },
+            { id: "m16", name: "تويستر دجاج كلاسيك", price: 13, tier: "cheap" }
+          ],
+          drinks: [
+            { id: "d15", name: "عصير تفاح أو برتقال", price: 9, tier: "mid" },
+            { id: "d16", name: "بيبسي أو سفن أب", price: 5, tier: "cheap" }
+          ]
+        },
+        {
+          id: "r4",
+          name: "هرفي",
+          rating: "4.6",
+          eta: "25-40 دقيقة",
+          fee: 9,
+          meals: [
+            { id: "m5", name: "وجبة هرفي سبيشيال", price: 23, tier: "mid" },
+            { id: "m6", name: "برجر دجاج اقتصادي", price: 12, tier: "cheap" }
+          ],
+          drinks: [
+            { id: "d5", name: "آيس كوفي", price: 12, tier: "mid" },
+            { id: "d6", name: "مياه أو غازي", price: 5, tier: "cheap" }
+          ]
+        },
+        {
+          id: "r5",
+          name: "شاورمر",
+          rating: "4.8",
+          eta: "20-35 دقيقة",
+          fee: 8,
+          meals: [
+            { id: "m7", name: "وجبة صاروخ شاورما", price: 22, tier: "mid" },
+            { id: "m8", name: "رول شاورما صغير", price: 11, tier: "cheap" }
+          ],
+          drinks: [
+            { id: "d7", name: "ليمون نعناع", price: 11, tier: "mid" },
+            { id: "d8", name: "لبن طازج", price: 5, tier: "cheap" }
+          ]
+        },
+        {
+          id: "r6",
+          name: "كودو",
+          rating: "4.7",
+          eta: "25-35 دقيقة",
+          fee: 8,
+          meals: [
+            { id: "m9", name: "وجبة كودو دجاج", price: 21, tier: "mid" },
+            { id: "m10", name: "ساندويش فطور كودو", price: 10, tier: "cheap" }
+          ],
+          drinks: [
+            { id: "d9", name: "عصير مانجو", price: 9, tier: "mid" },
+            { id: "d10", name: "مشروب غازي صغير", price: 5, tier: "cheap" }
+          ]
+        },
+        {
+          id: "r7",
+          name: "بيتزا هت",
+          rating: "4.7",
+          eta: "30-40 دقيقة",
+          fee: 10,
+          meals: [
+            { id: "m11", name: "بيتزا وسط كلاسيك", price: 34, tier: "mid" },
+            { id: "m12", name: "رولات بيتزا صغيرة", price: 15, tier: "cheap" }
+          ],
+          drinks: [
+            { id: "d11", name: "عصير كوكتيل", price: 10, tier: "mid" },
+            { id: "d12", name: "مشروب غازي", price: 5, tier: "cheap" }
+          ]
+        },
+        {
+          id: "r8",
+          name: "رومي",
+          rating: "4.8",
+          eta: "20-30 دقيقة",
+          fee: 8,
+          meals: [
+            { id: "m13", name: "وجبة برجر رومي", price: 25, tier: "mid" },
+            { id: "m14", name: "ساندويش دجاج سريع", price: 12, tier: "cheap" }
+          ],
+          drinks: [
+            { id: "d13", name: "موهيتو ليمون", price: 12, tier: "mid" },
+            { id: "d14", name: "مياه باردة", price: 3, tier: "cheap" }
+          ]
+        }
+      ],
+      cafes: [
+        {
+          id: "c1",
+          name: "هاف مليون Half Million",
+          rating: "4.8",
+          eta: "20-35 دقيقة",
+          fee: 8,
+          coffees: [
+            { id: "cf1", name: "هاف لاتيه", price: 18, tier: "mid" },
+            { id: "cf2", name: "آيس هاف موكا", price: 19, tier: "mid" },
+            { id: "cf3", name: "قهوة سوداء كلاسيك", price: 11, tier: "cheap" },
+            { id: "cf4", name: "كولد برو كلاسيك", price: 14, tier: "cheap" }
+          ]
+        },
+        {
+          id: "c2",
+          name: "بارنز Barnes",
+          rating: "4.8",
+          eta: "15-25 دقيقة",
+          fee: 7,
+          coffees: [
+            { id: "cf5", name: "سبانش لاتيه بارد", price: 19, tier: "mid" },
+            { id: "cf6", name: "آيس كراميل ماكياتو", price: 18, tier: "mid" },
+            { id: "cf7", name: "قهوة اليوم سوداء", price: 9, tier: "cheap" },
+            { id: "cf8", name: "أمريكانو ساخن", price: 10, tier: "cheap" }
+          ]
+        },
+        {
+          id: "c3",
+          name: "ستاربكس Starbucks",
+          rating: "4.7",
+          eta: "15-25 دقيقة",
+          fee: 7,
+          coffees: [
+            { id: "cf9", name: "وايت موكا فرابوتشينو", price: 21, tier: "mid" },
+            { id: "cf10", name: "آيس كراميل ماكياتو", price: 20, tier: "mid" },
+            { id: "cf11", name: "آيس أمريكانو", price: 12, tier: "cheap" },
+            { id: "cf12", name: "قهوة اليوم", price: 10, tier: "cheap" }
+          ]
+        },
+        {
+          id: "c4",
+          name: "كوستا Costa Café",
+          rating: "4.7",
+          eta: "15-25 دقيقة",
+          fee: 7,
+          coffees: [
+            { id: "cf13", name: "كورتادو كوستا", price: 18, tier: "mid" },
+            { id: "cf14", name: "آيس لاتيه كراميل", price: 19, tier: "mid" },
+            { id: "cf15", name: "أمريكانو", price: 11, tier: "cheap" },
+            { id: "cf16", name: "إسبريسو", price: 9, tier: "cheap" }
+          ]
+        },
+        {
+          id: "c5",
+          name: "خطوة جمل Camel Step",
+          rating: "4.9",
+          eta: "20-30 دقيقة",
+          fee: 8,
+          coffees: [
+            { id: "cf21", name: "سبانش لاتيه خطوة جمل", price: 20, tier: "mid" },
+            { id: "cf22", name: "آيس كورتادو", price: 18, tier: "mid" },
+            { id: "cf23", name: "قهوة عربية مختصة", price: 13, tier: "cheap" },
+            { id: "cf24", name: "V60 مقطر", price: 15, tier: "cheap" }
+          ]
+        }
+      ],
+      categories: [
+        { id: "restaurants_cat", name: "مطاعم", icon: "🍔" },
+        { id: "cafes_cat", name: "مقاهي", icon: "☕" },
+        { id: "jarir", name: "جرير", icon: "📚" },
+        { id: "grocery", name: "بقالة", icon: "🛒" },
+        { id: "flowers", name: "ورد", icon: "💐" },
+        { id: "clothes", name: "ملابس", icon: "👕" },
+        { id: "gifts", name: "هدايا", icon: "🎀" },
+        { id: "pharmacy", name: "صيدلية", icon: "💊" }
+      ],
+      categoryItems: [
+        { id: "jr1", cat: "jarir", name: "جرير • دفتر ملاحظات وأقلام فاخرة", price: 45, tier: "cheap", note: "جرير • قرطاسية وهدايا" },
+        { id: "jr2", cat: "jarir", name: "جرير • رواية وكتاب ثقافي", price: 65, tier: "cheap", note: "جرير • كتب" },
+        { id: "jr3", cat: "jarir", name: "جرير • كيبل شحن سريع وأكسسوار جوال", price: 50, tier: "cheap", note: "جرير • إلكترونيات" },
+        { id: "gr1", cat: "grocery", name: "الدانوب • سلة أساسيات المطبخ والمقاضي", price: 55, tier: "cheap", note: "بقالة • الدانوب" },
+        { id: "gr3", cat: "grocery", name: "أسواق العثيم • بكج تموينات وألبان ومشروبات", price: 50, tier: "cheap", note: "بقالة • العثيم" },
+        { id: "gr5", cat: "grocery", name: "أسواق العامر • مستلزمات يومية ومعلبات", price: 45, tier: "cheap", note: "بقالة • العامر" },
+        { id: "fl1", cat: "flowers", name: "باقة ورد جوري صغيرة", price: 55, tier: "cheap", note: "ورد" },
+        { id: "fl2", cat: "flowers", name: "باقة ورد طبيعي منسقة", price: 95, tier: "mid", note: "ورد" },
+        { id: "cl1", cat: "clothes", name: "بلوزة قطنية عملية", price: 50, tier: "cheap", note: "ملابس • بلايز" },
+        { id: "gf1", cat: "gifts", name: "بوكس هدية صغير مرتب", price: 50, tier: "cheap", note: "هدايا" },
+        { id: "ph1", cat: "pharmacy", name: "عناية يومية أساسية", price: 35, tier: "cheap", note: "صيدلية" }
+      ]
+    };
+
+    let pendingCoffee = null;
+    let pendingNoteItem = null;
+
+    function getFormattedLocation() {
+      const base = `${state.user.city} — ${state.user.district}`;
+      return state.user.locationDetails ? `${base} (${state.user.locationDetails})` : base;
+    }
+
+    function updateLocationHeader() {
+      const label = document.getElementById("currentLocationLabel");
+      if (label) label.textContent = `${state.user.city} — ${state.user.district}`;
+    }
+
+    function openLocationModal() {
+      document.getElementById("citySearchInput").value = "";
+      document.getElementById("customDistrictInput").value = "";
+      populateCityDropdown("", state.user.city, state.user.district);
+      document.getElementById("locationDetailsInput").value = state.user.locationDetails || "";
+      openModal("locationModal");
+    }
+
+    function populateCityDropdown(filterText = "", preferredCity = null, preferredDistrict = null) {
+      const citySelect = document.getElementById("citySelect");
+      const q = filterText.trim().toLowerCase();
+      let cities = Object.keys(SAUDI_CITIES);
+      let matchedDistrict = preferredDistrict;
+
+      if (q) {
+        cities = cities.filter(c => {
+          const districtMatch = (SAUDI_CITIES[c] || []).some(d => d.toLowerCase().includes(q));
+          const hasaAlias = (q.includes("حسا") || q.includes("احساء") || q.includes("أحساء") || q.includes("كلابية")) && c.includes("الأحساء");
+          return c.toLowerCase().includes(q) || districtMatch || hasaAlias;
+        });
+
+        if (cities.length > 0 && !matchedDistrict) {
+          const firstCityDistricts = SAUDI_CITIES[cities[0]] || [];
+          const found = firstCityDistricts.find(d => d.toLowerCase().includes(q));
+          if (found) matchedDistrict = found;
+        }
+      }
+
+      if (cities.length === 0) cities = Object.keys(SAUDI_CITIES);
+
+      const selectedCity = preferredCity && cities.includes(preferredCity) ? preferredCity : cities[0];
+      citySelect.innerHTML = cities
+        .map(city => `<option value="${city}" ${city === selectedCity ? "selected" : ""}>${city}</option>`)
+        .join("");
+
+      onCityChange(matchedDistrict);
+    }
+
+    function filterCityDropdown() {
+      populateCityDropdown(document.getElementById("citySearchInput").value, null, null);
+    }
+
+    function onCityChange(preferredDistrict = null) {
+      const city = document.getElementById("citySelect").value;
+      const districts = SAUDI_CITIES[city] || ["وسط المدينة"];
+      document.getElementById("districtSelect").innerHTML = districts
+        .map(d => `<option value="${d}" ${d === preferredDistrict ? "selected" : ""}>${d}</option>`)
+        .join("");
+    }
+
+    function saveLocationSelection() {
+      const city = document.getElementById("citySelect").value;
+      const typedDistrict = document.getElementById("customDistrictInput").value.trim();
+      const district = typedDistrict || document.getElementById("districtSelect").value;
+      const details = document.getElementById("locationDetailsInput").value.trim();
+
+      state.user.city = city;
+      state.user.district = district;
+      state.user.locationDetails = details;
+
+      updateLocationHeader();
+      closeModal("locationModal");
+      showToast("تم تحديد التوصيل إلى " + city + " — " + district);
+      renderCurrentView();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 2400);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function switchTab(tab) {
+      state.tab = tab;
+      state.selectedPlaceId = null;
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      const activeNav = document.getElementById("nav-" + tab);
+      if (activeNav) activeNav.classList.add("active");
+      renderCurrentView();
+    }
+
+    function updateCartBadge() {
+      const totalQty = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById("cartCount").textContent = totalQty;
+    }
+
+    function addToCart(item) {
+      const existing = state.cart.find(c => c.key === item.key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ ...item, qty: 1 });
+      }
+      updateCartBadge();
+      showToast("تمت إضافة " + item.name + " إلى السلة");
+    }
+
+    // فتح نافذة الملاحظات لأي وجبة أو منتج
+    function openItemNoteModal(key, name, price, fee) {
+      pendingNoteItem = { key, name, price, fee };
+      document.getElementById("itemNoteTitle").textContent = name;
+      document.getElementById("itemNoteBaseInfo").textContent = `السعر: ${price} ريال • رسوم التوصيل: ${fee} ريال`;
+      document.getElementById("itemNoteInput").value = "";
+      openModal("itemNoteModal");
+    }
+
+    function confirmItemNoteToCart() {
+      if (!pendingNoteItem) return;
+      const note = document.getElementById("itemNoteInput").value.trim();
+      const itemKey = note ? `${pendingNoteItem.key}_${note}` : pendingNoteItem.key;
+      addToCart({
+        key: itemKey,
+        name: pendingNoteItem.name,
+        price: pendingNoteItem.price,
+        fee: pendingNoteItem.fee,
+        note: note
+      });
+      closeModal("itemNoteModal");
+    }
+
+    function selectSurpriseSource(src) {
+      state.user.surpriseSource = src;
+      state.user.surpriseCustomSource = "";
+      renderCurrentView();
+    }
+
+    function selectSurprisePrice(val) {
+      const num = Number(val);
+      if (!Number.isNaN(num) && num > 0) {
+        state.user.surprisePrice = num;
+        renderCurrentView();
+      }
+    }
+
+    function getActiveSurpriseSource() {
+      return (state.user.surpriseCustomSource || "").trim() || state.user.surpriseSource || "جرير";
+    }
+
+    function saveSurpriseBoxToCart() {
+      const customPriceEl = document.getElementById("customSurprisePrice");
+      const customSourceEl = document.getElementById("customSurpriseSource");
+      const allergiesEl = document.getElementById("surpriseAllergiesInput");
+      const likesEl = document.getElementById("surpriseLikesInput");
+
+      const typedPrice = customPriceEl ? Number(customPriceEl.value) : 0;
+      const finalPrice = typedPrice > 0 ? typedPrice : Number(state.user.surprisePrice || 50);
+      const customSrc = customSourceEl ? customSourceEl.value.trim() : state.user.surpriseCustomSource;
+      const allergies = allergiesEl ? allergiesEl.value.trim() : state.user.surpriseAllergies;
+      const likes = likesEl ? likesEl.value.trim() : state.user.surpriseLikes;
+
+      state.user.surprisePrice = finalPrice;
+      state.user.surpriseCustomSource = customSrc;
+      state.user.surpriseAllergies = allergies;
+      state.user.surpriseLikes = likes;
+
+      const sourceLabel = customSrc || state.user.surpriseSource || "جرير";
+      const details = [`من: ${sourceLabel}`];
+      if (likes) details.push(`يحب: ${likes}`);
+      if (allergies) details.push(`يتحسس من: ${allergies}`);
+
+      addToCart({
+        key: `surprise_${sourceLabel}_${finalPrice}_${allergies}_${likes}`,
+        name: `صندوق المفاجآت (${details.join(" • ")})`,
+        price: finalPrice,
+        fee: 8,
+        note: [likes ? `يحب: ${likes}` : "", allergies ? `يتحسس من: ${allergies}` : ""].filter(Boolean).join(" | ")
+      });
+    }
+
+    function openCoffeeModal(cafeName, fee, coffee) {
+      pendingCoffee = { cafeName, fee, coffee };
+      document.getElementById("coffeeModalTitle").textContent = `${cafeName} — ${coffee.name}`;
+      document.getElementById("coffeeBaseInfo").textContent = `سعر المشروب: ${coffee.price} ريال • رسوم التوصيل: ${fee} ريال`;
+      document.getElementById("sweetOption").value = "none";
+      document.getElementById("sweetPickerBox").style.display = "none";
+      document.getElementById("coffeeNoteInput").value = "";
+      updateCoffeeTotalPreview();
+      openModal("coffeeModal");
+    }
+
+    function updateCoffeeTotalPreview() {
+      if (!pendingCoffee) return;
+      const opt = document.getElementById("sweetOption").value;
+      const picker = document.getElementById("sweetPickerBox");
+      let sweetPrice = 0;
+      if (opt === "with_sweet") {
+        picker.style.display = "block";
+        sweetPrice = Number(document.getElementById("sweetChoice").value.split("|")[1] || 0);
+      } else {
+        picker.style.display = "none";
+      }
+      document.getElementById("coffeeFinalPrice").textContent = `${pendingCoffee.coffee.price + sweetPrice} ريال`;
+    }
+
+    function confirmCoffeeToCart() {
+      if (!pendingCoffee) return;
+      const opt = document.getElementById("sweetOption").value;
+      const note = document.getElementById("coffeeNoteInput").value.trim();
+      let label = `${pendingCoffee.coffee.name} (${pendingCoffee.cafeName}) — بدون حلى`;
+      let finalPrice = pendingCoffee.coffee.price;
+
+      if (opt === "with_sweet") {
+        const [sweetName, sweetPriceStr] = document.getElementById("sweetChoice").value.split("|");
+        finalPrice += Number(sweetPriceStr || 0);
+        label = `${pendingCoffee.coffee.name} (${pendingCoffee.cafeName}) — مع حلى (${sweetName})`;
+      }
+
+      addToCart({
+        key: `${pendingCoffee.cafeName}_${pendingCoffee.coffee.id}_${opt}_${finalPrice}_${note}`,
+        name: label,
+        price: finalPrice,
+        fee: pendingCoffee.fee,
+        note: note
+      });
+      closeModal("coffeeModal");
+    }
+
+    function openAddPlaceModal(type) {
+      document.getElementById("newPlaceType").value = type;
+      document.getElementById("addPlaceTitle").textContent = type === "restaurant" ? "إضافة مطعم جديد" : "إضافة مقهى جديد";
+      document.getElementById("restaurantFields").style.display = type === "restaurant" ? "block" : "none";
+      document.getElementById("cafeFields").style.display = type === "cafe" ? "block" : "none";
+      openModal("addPlaceModal");
+    }
+
+    function saveNewPlace() {
+      const type = document.getElementById("newPlaceType").value;
+      const name = document.getElementById("newPlaceName").value.trim();
+      const eta = document.getElementById("newPlaceEta").value.trim() || "25-35 دقيقة";
+      const fee = Number(document.getElementById("newPlaceFee").value || 8);
+
+      if (!name) {
+        showToast("اكتب الاسم أولاً");
+        return;
+      }
+
+      if (type === "restaurant") {
+        state.restaurants.unshift({
+          id: "r_" + Date.now(),
+          name, rating: "4.8", eta, fee,
+          meals: [
+            { id: "m_exp_" + Date.now(), name: document.getElementById("rExpMealName").value.trim() || "وجبة رئيسية", price: Number(document.getElementById("rExpMealPrice").value || 25), tier: "mid" },
+            { id: "m_eco_" + Date.now(), name: document.getElementById("rEcoMealName").value.trim() || "وجبة اقتصادية", price: Number(document.getElementById("rEcoMealPrice").value || 12), tier: "cheap" }
+          ],
+          drinks: [
+            { id: "d_exp_" + Date.now(), name: document.getElementById("rExpDrinkName").value.trim() || "عصير طازج", price: Number(document.getElementById("rExpDrinkPrice").value || 10), tier: "mid" },
+            { id: "d_eco_" + Date.now(), name: document.getElementById("rEcoDrinkName").value.trim() || "مشروب بارد", price: Number(document.getElementById("rEcoDrinkPrice").value || 5), tier: "cheap" }
+          ]
+        });
+        showToast("تمت إضافة المطعم " + name);
+      } else {
+        state.cafes.unshift({
+          id: "c_" + Date.now(),
+          name, rating: "4.8", eta, fee,
+          coffees: [
+            { id: "cf_exp_" + Date.now(), name: document.getElementById("cExpName").value.trim() || "سبانش لاتيه", price: Number(document.getElementById("cExpPrice").value || 18), tier: "mid" },
+            { id: "cf_eco_" + Date.now(), name: document.getElementById("cEcoName").value.trim() || "قهوة سوداء", price: Number(document.getElementById("cEcoPrice").value || 10), tier: "cheap" }
+          ]
+        });
+        showToast("تمت إضافة المقهى " + name);
+      }
+
+      document.getElementById("newPlaceName").value = "";
+      closeModal("addPlaceModal");
+      switchTab("home");
+    }
+
+    function applyPromoCode(code) {
+      state.appliedPromo = code;
+      showToast("تم تطبيق الرمز " + code);
+      renderCurrentView();
+    }
+
+    function advanceOrderStage(orderId) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order) return;
+      if (order.stageIndex < ORDER_STAGES.length - 1) {
+        order.stageIndex += 1;
+        const times = ["خلال 30 دقيقة", "خلال 25 دقيقة", "خلال 18 دقيقة", "خلال 10 دقائق", "وصل الطلب"];
+        order.etaText = times[order.stageIndex];
+        showToast("تحديث الطلب: " + ORDER_STAGES[order.stageIndex]);
+        renderCurrentView();
+      }
+    }
+
+    function renderCurrentView() {
+      const body = document.getElementById("appBody");
+      if (state.selectedPlaceId) {
+        body.innerHTML = renderPlaceDetails(state.selectedPlaceId);
+        return;
+      }
+      if (state.tab === "home") body.innerHTML = renderHome();
+      else if (state.tab === "offers") body.innerHTML = renderOffers();
+      else if (state.tab === "orders") body.innerHTML = renderOrders();
+      else if (state.tab === "account") body.innerHTML = renderAccount();
+      else if (state.tab === "cart") body.innerHTML = renderCart();
+    }
+
+    function renderSurpriseSection() {
+      const selectedPrice = Number(state.user.surprisePrice || 50);
+      const selectedSrc = state.user.surpriseSource || "جرير";
+      const customSrc = state.user.surpriseCustomSource || "";
+      const activeSrc = getActiveSurpriseSource();
+
+      return `
+        <div class="surprise-spotlight" id="surpriseSection">
+          <div class="row-between" style="margin-bottom:6px;">
+            <h2 class="surprise-bold-title">🎁 صندوق المفاجآت</h2>
+            <span class="badge badge-green">${activeSrc} • ${selectedPrice} ريال</span>
+          </div>
+          <div class="muted" style="margin-bottom:10px;">حدد الجهة والسعر، واكتب الأشياء اللي يتحسس منها الشخص واللي يحبها.</div>
+
+          <label class="muted" style="font-weight:800; color:var(--green-900);">اختر الجهة اللي يبون المفاجأة منها:</label>
+          <div class="price-chips">
+            ${SURPRISE_SOURCES.map(src => `
+              <button type="button" class="btn btn-outline btn-sm ${!customSrc && selectedSrc === src ? 'active' : ''}" onclick="selectSurpriseSource('${src}')">${src}</button>
+            `).join("")}
+          </div>
+
+          <label class="muted" style="font-weight:800; color:var(--green-900);">أو اكتب جهة / متجر ثاني يبونه:</label>
+          <input id="customSurpriseSource" type="text" value="${customSrc}" placeholder="مثال: جرير، صيدليات، هدايا، مقاهي، مطعم..." oninput="state.user.surpriseCustomSource = this.value; renderCurrentView();" />
+
+          <label class="muted" style="font-weight:800; color:var(--green-900);">اختر السعر الجاهز:</label>
+          <div class="price-chips">
+            ${SURPRISE_PRESET_PRICES.map(p => `
+              <button type="button" class="btn btn-outline btn-sm ${selectedPrice === p ? 'active' : ''}" onclick="selectSurprisePrice(${p})">${p} ريال</button>
+            `).join("")}
+          </div>
+
+          <label class="muted" style="font-weight:800; color:var(--green-900);">أو حدد السعر بنفسك (ريال):</label>
+          <input id="customSurprisePrice" type="number" min="1" value="${selectedPrice}" oninput="selectSurprisePrice(this.value)" />
+
+          <label class="muted" style="font-weight:800; color:var(--green-900);">الأشياء اللي يتحسس منها الشخص (خصوصاً إذا أكل):</label>
+          <input id="surpriseAllergiesInput" type="text" value="${state.user.surpriseAllergies}" placeholder="مثال: يتحسس من المكسرات، حليب، سمك، فراولة..." oninput="state.user.surpriseAllergies = this.value" />
+
+          <label class="muted" style="font-weight:800; color:var(--green-900);">الأشياء اللي يحبها:</label>
+          <input id="surpriseLikesInput" type="text" value="${state.user.surpriseLikes}" placeholder="مثال: يحب القهوة، الكتب، الشوكولاتة، الورود..." oninput="state.user.surpriseLikes = this.value" />
+
+          <button type="button" class="btn btn-green" style="width:100%; justify-content:center;" onclick="saveSurpriseBoxToCart()">إضافة صندوق المفاجآت للسلة (${selectedPrice} ريال)</button>
+        </div>
+      `;
+    }
+
+    function renderRestaurantsListCards(list) {
+      return list.map(r => {
+        const minMeal = Math.min(...r.meals.map(m => m.price));
+        const maxMeal = Math.max(...r.meals.map(m => m.price));
+        return `
+          <div class="card">
+            <div class="row-between">
+              <div>
+                <strong>${r.name}</strong>
+                <div class="muted">⭐ ${r.rating} • ${r.eta} • توصيل ${r.fee} ريال</div>
+                <div class="muted" style="margin-top:3px;">وجبات من ${minMeal} إلى ${maxMeal} ريال</div>
+              </div>
+              <button class="btn btn-soft btn-sm" onclick="openPlace('${r.id}')">المنيو</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderCafesListCards(list) {
+      return list.map(c => {
+        const minCoffee = Math.min(...c.coffees.map(cf => cf.price));
+        const maxCoffee = Math.max(...c.coffees.map(cf => cf.price));
+        return `
+          <div class="card">
+            <div class="row-between">
+              <div>
+                <strong>${c.name}</strong>
+                <div class="muted">⭐ ${c.rating} • ${c.eta} • توصيل ${c.fee} ريال</div>
+                <div class="muted" style="margin-top:3px;">مشروبات من ${minCoffee} إلى ${maxCoffee} ريال</div>
+              </div>
+              <button class="btn btn-soft btn-sm" onclick="openPlace('${c.id}')">المشروبات</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderHome() {
+      const activeCatId = state.selectedCategory;
+      let html = !activeCatId ? renderSurpriseSection() : "";
+
+      html += `
+        <div class="cat-grid">
+          ${state.categories.map(cat => `
+            <div class="cat-card" onclick="toggleCategory('${cat.id}')" style="${activeCatId === cat.id ? 'border-color:var(--green-700); background:var(--green-100);' : ''}">
+              <span class="cat-icon">${cat.icon}</span>
+              <span class="cat-name">${cat.name}</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+
+      if (activeCatId === "restaurants_cat") {
+        return html + `<div class="section-title-row"><h3 class="section-title">قسم المطاعم (${state.restaurants.length})</h3><button class="btn btn-outline btn-sm" onclick="toggleCategory(null)">عرض الكل</button></div>${renderRestaurantsListCards(state.restaurants)}`;
+      }
+
+      if (activeCatId === "cafes_cat") {
+        return html + `<div class="section-title-row"><h3 class="section-title">قسم المقاهي (${state.cafes.length})</h3><button class="btn btn-outline btn-sm" onclick="toggleCategory(null)">عرض الكل</button></div>${renderCafesListCards(state.cafes)}`;
+      }
+
+      if (activeCatId) {
+        const activeCatObj = state.categories.find(c => c.id === activeCatId);
+        const filteredCatItems = state.categoryItems.filter(it => it.cat === activeCatId);
+        html += `<div class="section-title-row"><h3 class="section-title">${activeCatObj ? "قسم " + activeCatObj.name : "المنتجات"}</h3><button class="btn btn-outline btn-sm" onclick="toggleCategory(null)">عرض الكل</button></div>`;
+        html += filteredCatItems.map(it => `
+          <div class="card">
+            <div class="row-between">
+              <div>
+                <strong>${it.name}</strong>
+                <div class="muted">${it.note} • ${it.tier === "cheap" ? "سعر اقتصادي" : "سعر أعلى"}</div>
+              </div>
+              <div class="row-gap">
+                <span class="price-tag">${it.price} ريال</span>
+                <button class="btn btn-green btn-sm" onclick='openItemNoteModal("cat_${it.id}", ${JSON.stringify(it.name)}, ${it.price}, 8)'>إضافة</button>
+              </div>
+            </div>
+          </div>
+        `).join("");
+        return html;
+      }
+
+      return html + `
+        <div class="section-title-row">
+          <h3 class="section-title">المطاعم (${state.restaurants.length})</h3>
+          <span class="muted">وجبات + مشروبات + ملاحظات</span>
+        </div>
+        ${renderRestaurantsListCards(state.restaurants)}
+        <div class="section-title-row">
+          <h3 class="section-title">المقاهي (${state.cafes.length})</h3>
+          <span class="muted">مشروبات • مع حلى أو بدون حلى</span>
+        </div>
+        ${renderCafesListCards(state.cafes)}
+      `;
+    }
+
+    function toggleCategory(catId) {
+      state.selectedCategory = state.selectedCategory === catId ? null : catId;
+      renderCurrentView();
+    }
+
+    function openPlace(id) {
+      state.selectedPlaceId = id;
+      state.priceFilter = "all";
+      renderCurrentView();
+    }
+
+    function setPriceFilter(f) {
+      state.priceFilter = f;
+      renderCurrentView();
+    }
+
+    function renderPlaceDetails(id) {
+      const rest = state.restaurants.find(r => r.id === id);
+      const cafe = state.cafes.find(c => c.id === id);
+      const place = rest || cafe;
+      if (!place) { state.selectedPlaceId = null; return renderHome(); }
+
+      const filterBar = `
+        <div class="row-between" style="margin-bottom:10px;">
+          <button class="btn btn-outline btn-sm" onclick="state.selectedPlaceId = null; renderCurrentView();">← رجوع</button>
+          <span class="badge badge-green">توصيل ${place.fee} ريال</span>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 4px; color:var(--green-900);">${place.name}</h3>
+          <div class="muted">⭐ ${place.rating} • ${place.eta} • يمكنك إضافة ملاحظة عند اختيار أي طلب</div>
+        </div>
+        <div class="filter-bar">
+          <button class="btn btn-outline btn-sm ${state.priceFilter === 'all' ? 'active' : ''}" onclick="setPriceFilter('all')">الكل</button>
+          <button class="btn btn-outline btn-sm ${state.priceFilter === 'cheap' ? 'active' : ''}" onclick="setPriceFilter('cheap')">الأرخص</button>
+          <button class="btn btn-outline btn-sm ${state.priceFilter === 'mid' ? 'active' : ''}" onclick="setPriceFilter('mid')">الأعلى سعراً</button>
+        </div>
+      `;
+
+      if (rest) {
+        const meals = rest.meals.filter(m => state.priceFilter === "all" || m.tier === state.priceFilter);
+        const drinks = rest.drinks.filter(d => state.priceFilter === "all" || d.tier === state.priceFilter);
+        return filterBar + `
+          <h4 class="section-title" style="margin:8px 0;">الوجبات</h4>
+          ${meals.map(m => `
+            <div class="card">
+              <div class="row-between">
+                <div>
+                  <strong>${m.name}</strong>
+                  <div><span class="badge ${m.tier === 'cheap' ? 'badge-eco' : 'badge-green'}">${m.tier === 'cheap' ? 'خيار أرخص' : 'خيار أعلى'}</span></div>
+                </div>
+                <div class="row-gap">
+                  <span class="price-tag">${m.price} ريال</span>
+                  <button class="btn btn-green btn-sm" onclick='openItemNoteModal("${rest.id}_${m.id}", ${JSON.stringify(m.name + " (" + rest.name + ")")}, ${m.price}, ${rest.fee})'>إضافة</button>
+                </div>
+              </div>
+            </div>
+          `).join("")}
+          <h4 class="section-title" style="margin:12px 0 8px;">المشروبات</h4>
+          ${drinks.map(d => `
+            <div class="card">
+              <div class="row-between">
+                <div>
+                  <strong>${d.name}</strong>
+                  <div><span class="badge ${d.tier === 'cheap' ? 'badge-eco' : 'badge-green'}">${d.tier === 'cheap' ? 'مشروب أرخص' : 'مشروب أعلى'}</span></div>
+                </div>
+                <div class="row-gap">
+                  <span class="price-tag">${d.price} ريال</span>
+                  <button class="btn btn-green btn-sm" onclick='openItemNoteModal("${rest.id}_${d.id}", ${JSON.stringify(d.name + " (" + rest.name + ")")}, ${d.price}, ${rest.fee})'>إضافة</button>
+                </div>
+              </div>
+            </div>
+          `).join("")}
+        `;
+      }
+
+      const coffees = cafe.coffees.filter(cf => state.priceFilter === "all" || cf.tier === state.priceFilter);
+      return filterBar + `
+        <h4 class="section-title" style="margin:8px 0;">المشروبات والقهوة</h4>
+        ${coffees.map(cf => `
+          <div class="card">
+            <div class="row-between">
+              <div>
+                <strong>${cf.name}</strong>
+                <div class="muted">${cf.tier === 'cheap' ? 'خيار أرخص' : 'خيار أعلى'} • مع حلى أو بدون حلى + ملاحظات</div>
+              </div>
+              <div class="row-gap">
+                <span class="price-tag">${cf.price} ريال</span>
+                <button class="btn btn-green btn-sm" onclick='openCoffeeModal(${JSON.stringify(cafe.name)}, ${cafe.fee}, ${JSON.stringify(cf)})'>اختيار</button>
+              </div>
+            </div>
+          </div>
+        `).join("")}
+      `;
+    }
+
+    function renderOffers() {
+      return `
+        <h3 class="section-title" style="margin-bottom:10px;">العروض ورموز الخصم</h3>
+        <div class="card"><div class="row-between"><div><strong>MIRSAL50</strong><div class="muted">خصم 50% على الطلب</div></div><button class="btn btn-green btn-sm" onclick="applyPromoCode('MIRSAL50')">تفعيل</button></div></div>
+        <div class="card"><div class="row-between"><div><strong>GREEN20</strong><div class="muted">خصم 20 ريال على سلتك</div></div><button class="btn btn-green btn-sm" onclick="applyPromoCode('GREEN20')">تفعيل</button></div></div>
+        <div class="card"><div class="row-between"><div><strong>FREE8</strong><div class="muted">توصيل مجاني بدون رسوم توصيل</div></div><button class="btn btn-green btn-sm" onclick="applyPromoCode('FREE8')">تفعيل</button></div></div>
+      `;
+    }
+
+    function renderCart() {
+      if (state.cart.length === 0) {
+        return `<div class="card" style="text-align:center; padding:24px;"><div style="font-weight:800; margin-bottom:6px;">السلة فارغة حالياً</div><div class="muted" style="margin-bottom:12px;">أضف وجبة أو مشروب أو صندوق مفاجآت لتكملة الطلب.</div><button class="btn btn-green btn-sm" onclick="switchTab('home')">تصفح مرسال</button></div>`;
+      }
+
+      const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const baseFee = Math.max(...state.cart.map(i => i.fee || 8));
+      let discount = 0;
+      let deliveryFee = baseFee;
+      if (state.appliedPromo === "MIRSAL50") discount = Math.round(subtotal * 0.5);
+      if (state.appliedPromo === "GREEN20") discount = Math.min(subtotal, 20);
+      if (state.appliedPromo === "FREE8") deliveryFee = 0;
+      const total = Math.max(0, subtotal - discount + deliveryFee);
+
+      return `
+        <h3 class="section-title" style="margin-bottom:10px;">سلة الطلبات</h3>
+        <div class="card" style="background:var(--green-50);">
+          <div class="row-between">
+            <div><div style="font-weight:800; color:var(--green-900);">📍 التوصيل إلى: ${getFormattedLocation()}</div></div>
+            <button class="btn btn-soft btn-sm" onclick="openLocationModal()">تغيير</button>
+          </div>
+        </div>
+        ${state.cart.map((item, idx) => `
+          <div class="card">
+            <div class="row-between">
+              <div>
+                <strong>${item.name}</strong>
+                <div class="muted">${item.price} ريال × ${item.qty}</div>
+                ${item.note ? `<div class="note-badge">📝 ملاحظة: ${item.note}</div>` : ""}
+              </div>
+              <div class="row-gap">
+                <button class="btn btn-outline btn-sm" onclick="changeQty(${idx}, -1)">-</button>
+                <span>${item.qty}</span>
+                <button class="btn btn-outline btn-sm" onclick="changeQty(${idx}, 1)">+</button>
+              </div>
+            </div>
+          </div>
+        `).join("")}
+        <div class="card">
+          <div class="row-between" style="margin-bottom:6px;"><span>المجموع الفرعي</span><span>${subtotal} ريال</span></div>
+          <div class="row-between" style="margin-bottom:6px;"><span>التوصيل</span><span>${deliveryFee} ريال</span></div>
+          <div class="row-between" style="margin-bottom:6px;"><span>الخصم (${state.appliedPromo || "لا يوجد"})</span><span>-${discount} ريال</span></div>
+          <hr style="border:none; border-top:1px solid var(--border); margin:8px 0;" />
+          <div class="row-between"><strong>الإجمالي النهائي</strong><strong class="price-tag">${total} ريال</strong></div>
+          <button class="btn btn-green" style="width:100%; justify-content:center; margin-top:12px;" onclick="checkoutOrder(${total})">إتمام الطلب وتفعيل التتبع</button>
+        </div>
+      `;
+    }
+
+    function changeQty(idx, delta) {
+      if (!state.cart[idx]) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      updateCartBadge();
+      renderCurrentView();
+    }
+
+    function checkoutOrder(total) {
+      const firstName = state.cart[0]?.name || "طلب مرسال";
+      const allNotes = state.cart.filter(i => i.note).map(i => `${i.name}: ${i.note}`).join(" | ");
+      const pin = String(Math.floor(1000 + Math.random() * 9000));
+      const orderId = "MRS-" + Math.floor(1000 + Math.random() * 9000);
+      const couriers = ["فهد العتيبي", "سعد الدوسري", "عبدالله الحربي", "ماجد الشهري"];
+
+      state.orders.unshift({
+        id: orderId,
+        place: firstName,
+        notes: allNotes,
+        location: getFormattedLocation(),
+        total,
+        stageIndex: 0,
+        etaText: "خلال 30 دقيقة",
+        courierName: couriers[Math.floor(Math.random() * couriers.length)],
+        pin
+      });
+      state.cart = [];
+      state.appliedPromo = null;
+      updateCartBadge();
+      showToast("تم تأكيد الطلب • رمز PIN: " + pin);
+      switchTab("orders");
+    }
+
+    function renderOrders() {
+      return `
+        <h3 class="section-title" style="margin-bottom:10px;">تتبع الطلبات ورمز الاستلام PIN</h3>
+        ${state.orders.map(o => {
+          const isDelivered = o.stageIndex >= ORDER_STAGES.length - 1;
+          return `
+            <div class="card">
+              <div class="row-between" style="margin-bottom:6px;">
+                <strong>رقم الطلب: ${o.id}</strong>
+                <span class="badge badge-green">${ORDER_STAGES[o.stageIndex]}</span>
+              </div>
+              <div class="muted">${o.place}</div>
+              ${o.notes ? `<div class="note-badge">📝 الملاحظات: ${o.notes}</div>` : ""}
+              <div class="muted" style="margin-top:4px;">📍 الموقع: ${o.location || getFormattedLocation()}</div>
+              <div class="muted" style="margin-top:3px;">🚴 المندوب: ${o.courierName} • ⏱️ الوقت المتوقع: ${o.etaText}</div>
+              <div class="track-steps">
+                ${ORDER_STAGES.map((st, idx) => `<span class="track-step ${idx < o.stageIndex ? 'done' : (idx === o.stageIndex ? 'current' : '')}">${idx + 1}. ${st}</span>`).join("")}
+              </div>
+              <div class="row-between" style="margin-top:8px;">
+                <span>الإجمالي: <strong>${o.total} ريال</strong></span>
+                <span>رمز الاستلام PIN: <strong>${o.pin}</strong></span>
+              </div>
+              ${!isDelivered ? `<button class="btn btn-soft btn-sm" style="width:100%; justify-content:center; margin-top:10px;" onclick="advanceOrderStage('${o.id}')">تحديث حالة التتبع للخطوة التالية</button>` : `<div class="muted" style="margin-top:8px; color:var(--green-800); font-weight:700;">✓ تم تسليم الطلب بنجاح</div>`}
+            </div>
+          `;
+        }).join("")}
+      `;
+    }
+
+    function renderAccount() {
+      return `
+        <h3 class="section-title" style="margin-bottom:10px;">حسابي وتفضيلاتي</h3>
+        <div class="card">
+          <label>الاسم</label>
+          <input id="accName" type="text" value="${state.user.name}" />
+          <label>رقم الجوال</label>
+          <input id="accPhone" type="text" value="${state.user.phone}" />
+          <div class="row-between" style="margin-bottom:10px;">
+            <span class="muted">مكان التوصيل الحالي:</span>
+            <button class="btn btn-soft btn-sm" onclick="openLocationModal()">${state.user.city} — ${state.user.district}</button>
+          </div>
+          <div class="row-between" style="margin-bottom:10px;">
+            <span class="muted">حالة التحقق OTP:</span>
+            <span class="badge ${state.user.otpVerified ? 'badge-green' : 'badge-eco'}">${state.user.otpVerified ? 'تم التحقق' : 'غير مفعل'}</span>
+          </div>
+          <div class="row-gap">
+            <button class="btn btn-soft btn-sm" onclick="verifyOtpDemo()">إرسال وتأكيد OTP</button>
+            <button class="btn btn-green btn-sm" onclick="saveAccountInfo()">حفظ البيانات</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function verifyOtpDemo() {
+      state.user.otpVerified = true;
+      showToast("تم التحقق برمز OTP: " + Math.floor(1000 + Math.random() * 9000));
+      renderCurrentView();
+    }
+
+    function saveAccountInfo() {
+      state.user.name = document.getElementById("accName").value.trim() || "ضيف مرسال";
+      state.user.phone = document.getElementById("accPhone").value.trim() || "0500000000";
+      showToast("تم حفظ بيانات الحساب");
+      renderCurrentView();
+    }
+
+    updateLocationHeader();
+    updateCartBadge();
+    renderCurrentView();
+  </script>
+</body>
+</html>
